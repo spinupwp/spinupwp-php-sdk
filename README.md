@@ -89,6 +89,9 @@ $site = $spinupwp->sites->create($serverId, []);
 // Pass a dns_provider_id with the other site fields to have the DNS record and HTTPS certificate managed by a DNS provider
 $site = $spinupwp->sites->create($serverId, ['dns_provider_id' => $dnsProviderId]);
 
+// With a Cloudflare DNS provider, also pass is_dns_proxied to proxy the site's traffic through Cloudflare
+$site = $spinupwp->sites->create($serverId, ['dns_provider_id' => $dnsProviderId, 'is_dns_proxied' => true]);
+
 // Delete a site
 $eventId = $spinupwp->sites->delete($siteId, $deleteDatabase, $deleteBackups, $deleteDnsRecords);
 
@@ -100,6 +103,9 @@ $eventId = $spinupwp->sites->purgePageCache($siteId);
 
 // Purge a site's object cache
 $eventId = $spinupwp->sites->purgeObjectCache($siteId);
+
+// Purge Cloudflare's cache for a site's domains (Cloudflare DNS providers only)
+$eventId = $spinupwp->sites->purgeCloudflareCache($siteId);
 
 // Reset a site's file permissions
 $eventId = $spinupwp->sites->correctFilePermissions($siteId);
@@ -277,6 +283,9 @@ $site->purgePageCache();
 
 // Purge a site's object cache
 $site->purgeObjectCache();
+
+// Purge Cloudflare's cache for the site's domains (Cloudflare DNS providers only)
+$site->purgeCloudflareCache();
 
 // Reset a site's file permissions
 $site->correctFilePermissions();
