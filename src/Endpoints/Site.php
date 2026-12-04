@@ -88,6 +88,13 @@ class Site extends Endpoint
         return $request['event_id'];
     }
 
+    public function purgeCloudflareCache(int $id): int
+    {
+        $request = $this->postRequest("sites/{$id}/cloudflare-cache/purge");
+
+        return $request['event_id'];
+    }
+
     public function correctFilePermissions(int $id): int
     {
         $request = $this->postRequest("sites/{$id}/file-permissions/correct");
