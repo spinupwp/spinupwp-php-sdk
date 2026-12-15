@@ -297,11 +297,12 @@ class Site extends Endpoint
         return $request['event_id'];
     }
 
-    public function backUp(int $id, bool $database = true, bool $files = true): int
+    public function backUp(int $id, bool $database = true, bool $files = true, ?string $note = null): int
     {
         $request = $this->postRequest("sites/{$id}/backups", [
             'database' => $database,
             'files'    => $files,
+            'note'     => $note,
         ]);
 
         return $request['event_id'];

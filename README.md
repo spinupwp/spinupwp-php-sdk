@@ -236,8 +236,8 @@ $eventId = $spinupwp->sites->deletePathRedirect($siteId, [
     'to'   => '/new-path',
 ]);
 
-// Back up a site's database and files (pass false to skip either)
-$eventId = $spinupwp->sites->backUp($siteId, $database, $files);
+// Back up a site's database and files (pass false to skip either), with an optional note of up to 64 characters
+$eventId = $spinupwp->sites->backUp($siteId, $database, $files, $note);
 
 // Update backup settings
 $site = $spinupwp->sites->updateBackupSettings($siteId, [
@@ -359,6 +359,7 @@ $site->deletePathRedirect(['from' => '/old', 'to' => '/new']);
 
 // Back up the site's database and files
 $site->backUp();
+$site->backUp(true, true, 'Before the plugin update');
 
 // Update backup settings
 $site->updateBackupSettings(['storage_provider_id' => 1, 'storage_provider_bucket' => 'bucket']);

@@ -657,12 +657,13 @@ class SiteTest extends TestCase
             'json' => [
                 'database' => false,
                 'files'    => true,
+                'note'     => 'Before the plugin update',
             ],
         ])->andReturn(
             new Response(200, [], '{"event_id": 100}')
         );
 
-        $this->assertEquals(100, $this->siteEndpoint->backUp(1, false));
+        $this->assertEquals(100, $this->siteEndpoint->backUp(1, false, true, 'Before the plugin update'));
     }
 
     public function test_update_backup_schedule_request(): void
