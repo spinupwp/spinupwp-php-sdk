@@ -297,6 +297,16 @@ class Site extends Endpoint
         return $request['event_id'];
     }
 
+    public function backUp(int $id, bool $database = true, bool $files = true): int
+    {
+        $request = $this->postRequest("sites/{$id}/backups", [
+            'database' => $database,
+            'files'    => $files,
+        ]);
+
+        return $request['event_id'];
+    }
+
     public function updateBackupSettings(int $id, array $data): SiteResource
     {
         $site = $this->putRequest("sites/{$id}/backup-settings", $data);

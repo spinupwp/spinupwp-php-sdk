@@ -174,6 +174,11 @@ class Site extends Resource
         return $this->spinupwp->sites->deletePathRedirect($this->id, $data);
     }
 
+    public function backUp(bool $database = true, bool $files = true): int
+    {
+        return $this->spinupwp->sites->backUp($this->id, $database, $files);
+    }
+
     public function updateBackupSettings(array $data): self
     {
         return $this->spinupwp->sites->updateBackupSettings($this->id, $data);

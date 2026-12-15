@@ -236,6 +236,9 @@ $eventId = $spinupwp->sites->deletePathRedirect($siteId, [
     'to'   => '/new-path',
 ]);
 
+// Back up a site's database and files (pass false to skip either)
+$eventId = $spinupwp->sites->backUp($siteId, $database, $files);
+
 // Update backup settings
 $site = $spinupwp->sites->updateBackupSettings($siteId, [
     'storage_provider_id' => 1,
@@ -353,6 +356,9 @@ $site->disableBasicAuth();
 $site->listPathRedirects();
 $site->addPathRedirect(['from' => '/old', 'to' => '/new', 'type' => 'permanent']);
 $site->deletePathRedirect(['from' => '/old', 'to' => '/new']);
+
+// Back up the site's database and files
+$site->backUp();
 
 // Update backup settings
 $site->updateBackupSettings(['storage_provider_id' => 1, 'storage_provider_bucket' => 'bucket']);

@@ -651,6 +651,20 @@ class SiteTest extends TestCase
         $this->assertEquals('hellfish.media', $site->domain);
     }
 
+    public function test_back_up_request(): void
+    {
+        $this->client->shouldReceive('request')->once()->with('POST', 'sites/1/backups', [
+            'json' => [
+                'database' => false,
+                'files'    => true,
+            ],
+        ])->andReturn(
+            new Response(200, [], '{"event_id": 100}')
+        );
+
+        $this->assertEquals(100, $this->siteEndpoint->backUp(1, false));
+    }
+
     public function test_update_backup_schedule_request(): void
     {
         $this->client->shouldReceive('request')->once()->with('PUT', 'sites/1/backup-schedule', [
