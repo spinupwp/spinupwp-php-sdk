@@ -146,6 +146,15 @@ class SiteTest extends TestCase
         $this->assertEquals(100, $this->siteEndpoint->purgeObjectCache(1));
     }
 
+    public function test_purge_cloudflare_cache(): void
+    {
+        $this->client->shouldReceive('request')->once()->with('POST', 'sites/1/cloudflare-cache/purge', [])->andReturn(
+            new Response(200, [], '{"event_id": 100}')
+        );
+
+        $this->assertEquals(100, $this->siteEndpoint->purgeCloudflareCache(1));
+    }
+
     public function test_correct_file_permissions(): void
     {
         $this->client->shouldReceive('request')->once()->with('POST', 'sites/1/file-permissions/correct', [])->andReturn(
